@@ -99,7 +99,7 @@ def parse_response(text: str):
 
 
 
-def run_agent(question:str,max_iterations=10):
+def run_agent(question:str,max_iterations=10,verbose=True):
     chat=client.chats.create(model = "gemini-3.6-flash",
                         config=GenerateContentConfig(system_instruction=SYSTEM_PROMPT,temperature=0,stop_sequences=['Observation:']))
     agent_response=chat.send_message(question)
@@ -118,6 +118,7 @@ def run_agent(question:str,max_iterations=10):
         _,name,args = parsed_response
         if name in TOOLS:
             try:
+                if verbose: print(f'Executing Tool: {name} with args: {args}')
                 observation=TOOLS[name](args)
                 agent_response = chat.send_message(f'Observation: {observation}')
             except Exception as e:
