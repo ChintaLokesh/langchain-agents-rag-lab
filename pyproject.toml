@@ -21,6 +21,7 @@ dependencies = [
     "langsmith>=0.10.10",
     "pydantic>=2.12.5",
     "python-dotenv>=1.2.2",
+    "scikit-learn>=1.9.1",
     "tavily>=1.1.0",
     "unstructured>=0.27.5",
 ]
