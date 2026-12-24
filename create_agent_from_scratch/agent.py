@@ -76,8 +76,6 @@ def run_agent(question:str):
                                                               stop_sequences=['Observation:'])
                                  )
 
-    # chat=client_obj.chats.create(model ="gemini-3.6-flash",
-    #                          config = GenerateContentConfig(system_instruction=SYSTEM_PROMPT,temperature=0,stop_sequences=['Observation:']))
 
     response=chat.send_message(question)
 
@@ -100,12 +98,14 @@ def run_agent(question:str):
                 response=chat.send_message(observation)
                 print(f'Tool response as text:{response.text}')
             except Exception as e:
+                response=f'unable to execute the tool:{name}'
                 print(f'unable to execute the tool : {name}')
                 print(f'exception occured:{e}')
 
 
         else:
             print(f'Tool with name :{name} is not available and available tools are :{TOOLS.keys()}')
+            response=f'Tool with name :{name} is not available and available tools are :{TOOLS.keys()}'
 
     else:
         print(f'unable to find the answer as the number of iterations completed ')
