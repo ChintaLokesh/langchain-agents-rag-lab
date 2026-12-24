@@ -94,7 +94,7 @@ def run_agent_with_memory(question:str,history:list):
 
         if parsed_response[0] == "final":
             final_answer= parsed_response[1]
-            add_message(history,"model",final_answer)
+            add_message(turn_messages,"model",final_answer)
             break
         if parsed_response[0] == "error":
             final_answer= parsed_response[1]
